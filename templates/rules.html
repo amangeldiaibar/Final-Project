@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-head compact">
+    <div>
+        <h1>Rules & Regulations</h1>
+    </div>
+</section>
+
+<section class="panel rules-panel">
+    <div class="chat-header">
+        <div>
+            <h3>Policy assistant</h3>
+        </div>
+    </div>
+
+    <div id="rules-chat" class="chat-box">
+        <div class="bubble bubble-bot">Ask a question about university regulations.</div>
+    </div>
+
+    <form id="rules-form" class="chat-form">
+        <input id="rules-input" type="text" placeholder="Ask a question about university regulations" autocomplete="off" required>
+        <button class="button button-dark" type="submit">Ask</button>
+    </form>
+</section>
+
+<script>
+    const rulesChat = document.getElementById("rules-chat");
+    const rulesForm = document.getElementById("rules-form");
+    const rulesInput = document.getElementById("rules-input");
+
+    function appendRulesBubble(kind, text) {
+        const wrapper = document.createElement("div");
+        wrapper.className = kind === "user" ? "bubble bubble-user" : "bubble bubble-bot";
+        wrapper.textContent = text;
+        rulesChat.appendChild(wrapper);
+        rulesChat.scrollTop = rulesChat.scrollHeight;
+    }
+
+    rulesForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const message = rulesInput.value.trim();
+        if (!message) {
+            return;
+        }
+
+        appendRulesBubble("user", message);
+        rulesInput.value = "";
+        rulesInput.disabled = true;
+
+        try {
+            const response = await fetch("/api/chat/rules", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message })
+            });
+            const payload = await response.json();
+            appendRulesBubble("bot", payload.reply || payload.error || "Rules assistant did not return a reply.");
+        } catch (error) {
+            appendRulesBubble("bot", "The rules assistant could not respond right now. Check the indexed PDFs and Groq configuration.");
+        } finally {
+            rulesInput.disabled = false;
+            rulesInput.focus();
+        }
+    });
+</script>
+{% endblock %}

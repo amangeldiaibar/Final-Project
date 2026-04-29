@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-head compact">
+    <div>
+        <h1>Your assigned courses</h1>
+    </div>
+</section>
+
+<section class="video-library">
+    {% for course in courses %}
+    <article class="panel study-card">
+        <div class="card-row">
+            <div>
+                <h3>{{ course.code }} · {{ course.name }}</h3>
+                <p>Semester {{ course.semester_number }} · {{ course.semester_title }}</p>
+            </div>
+            <a href="/teacher/course/{{ course.id }}" class="button button-dark">Open editor</a>
+        </div>
+
+        <div class="chip-row">
+            <span class="pill soft {% if course.has_syllabus %}status-ready{% endif %}">Syllabus {% if course.has_syllabus %}uploaded{% else %}pending{% endif %}</span>
+            <span class="pill soft {% if course.has_week_map %}status-ready{% endif %}">Week map {% if course.has_week_map %}ready{% else %}pending{% endif %}</span>
+            <span class="pill soft {% if course.has_study_library %}status-ready{% endif %}">Study library {% if course.has_study_library %}ready{% else %}pending{% endif %}</span>
+        </div>
+    </article>
+    {% else %}
+    <article class="panel empty-state">
+        <h3>No courses are assigned to this teacher yet.</h3>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

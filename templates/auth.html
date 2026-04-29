@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-layout">
+    <div class="panel auth-card">
+        <p class="eyebrow">Portal Login</p>
+        <h1>Sign in to the SDU portal</h1>
+        <p class="auth-copy">
+            Accounts are created by the admin. Students, teachers, and news editors each enter the workspace that matches their role.
+        </p>
+
+        {% if error %}
+        <div class="message error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="/login" class="auth-form">
+            <input type="hidden" name="next_path" value="{{ next_path }}">
+            <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="student@sdu.edu.kz" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" placeholder="Enter password" required>
+            </label>
+            <button class="button button-dark" type="submit">Login</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

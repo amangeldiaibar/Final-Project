@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-head compact">
+    <div>
+        <h1>Publish homepage announcements</h1>
+    </div>
+</section>
+
+{% if error %}
+<div class="message error">{{ error }}</div>
+{% endif %}
+
+<section class="admin-grid">
+    <article class="panel admin-card">
+        <h3>New post</h3>
+        <form method="post" action="/news-editor/posts" class="auth-form">
+            <label>
+                <span>Title</span>
+                <input type="text" name="title" placeholder="Announcement title" required>
+            </label>
+            <label>
+                <span>Summary</span>
+                <textarea name="summary" rows="4" placeholder="Short summary for the homepage card." required></textarea>
+            </label>
+            <label>
+                <span>Tag</span>
+                <input type="text" name="tag" value="Campus" placeholder="Campus">
+            </label>
+            <label>
+                <span>Body</span>
+                <textarea name="body" rows="8" placeholder="Optional detailed announcement text."></textarea>
+            </label>
+            <button class="button button-dark" type="submit">Publish news</button>
+        </form>
+    </article>
+</section>
+
+<section class="news-grid">
+    {% for item in news_items %}
+    <article class="panel news-card">
+        <div class="card-row">
+            <span class="pill">{{ item.tag }}</span>
+            <span class="date-chip">{{ item.date }}</span>
+        </div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.summary }}</p>
+        {% if item.body %}
+        <div class="news-body">{{ item.body }}</div>
+        {% endif %}
+        <form method="post" action="/news-editor/delete-post" class="inline-action-form">
+            <input type="hidden" name="post_id" value="{{ item.id }}">
+            <button class="button button-light small-button" type="submit">Delete</button>
+        </form>
+    </article>
+    {% else %}
+    <article class="panel empty-state">
+        <h3>No announcements yet.</h3>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

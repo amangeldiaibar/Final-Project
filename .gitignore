@@ -1,0 +1,41 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local database and generated indexes
+data/*.db
+data/users.db
+data/rules_index.json
+
+# Uploaded/generated local course files
+data/uploads/
+data/rules.pdf
+data/rules/
+
+# Old local backups
+main 2.py
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+temp/

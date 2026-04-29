@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-grid">
+    <div class="hero-copy official">
+        <h1>SDU Study Hub</h1>
+        <div class="hero-actions">
+            {% if logged_in %}
+            <a href="{{ landing_path }}" class="button button-dark">Open portal</a>
+            {% else %}
+            <a href="/login" class="button button-dark">Login</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hero-card official">
+        <div class="hero-stat">
+            <span>University Portal</span>
+            <small>Student information and academic tools</small>
+        </div>
+        <div class="hero-stat">
+            <span>Academic</span>
+            <small>Published by authorized university roles</small>
+        </div>
+        <div class="hero-stat">
+            <span>Official</span>
+            <small>Role-based access for students, teachers, and editors</small>
+        </div>
+    </div>
+</section>
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Latest News</p>
+        <h2>Campus announcements</h2>
+    </div>
+</section>
+
+{% if news_items %}
+<section class="news-grid">
+    {% for item in news_items %}
+    <article class="panel news-card">
+        <div class="card-row">
+            <span class="pill">{{ item.tag }}</span>
+            <span class="date-chip">{{ item.date }}</span>
+        </div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.summary }}</p>
+        <div class="news-meta">Posted by {{ item.author }}</div>
+        {% if item.body %}
+        <div class="news-body">{{ item.body }}</div>
+        {% endif %}
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<section class="panel empty-state empty-news">
+    <h3>No news has been published yet.</h3>
+</section>
+{% endif %}
+{% endblock %}

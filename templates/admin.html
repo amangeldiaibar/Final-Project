@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-head compact">
+    <div>
+        <h1>Manage portal roles and curriculum access</h1>
+    </div>
+</section>
+
+{% if error %}
+<div class="message error">{{ error }}</div>
+{% endif %}
+
+<section class="admin-grid admin-grid-wide">
+    <article class="panel admin-card">
+        <h3>Create a portal account</h3>
+        <form method="post" action="/admin/users" class="auth-form">
+            <label>
+                <span>Full name</span>
+                <input type="text" name="full_name" placeholder="Full name" required>
+            </label>
+            <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="name@sdu.edu.kz" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="text" name="password" placeholder="Temporary password" required>
+            </label>
+            <label>
+                <span>Role</span>
+                <select name="role" id="role-select">
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="news_editor">News editor</option>
+                </select>
+            </label>
+            <label id="semester-field">
+                <span>Current semester for student accounts</span>
+                <select name="current_semester" id="semester-select">
+                    {% for option in semester_options %}
+                    <option value="{{ option }}">{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button class="button button-dark" type="submit">Create account</button>
+        </form>
+    </article>
+
+    <article class="panel admin-card">
+        <h3>Assign a teacher to a course</h3>
+        <form method="post" action="/admin/teacher-courses" class="auth-form">
+            <label>
+                <span>Teacher</span>
+                <select name="teacher_user_id">
+                    {% for teacher in teachers %}
+                    <option value="{{ teacher.id }}">{{ teacher.full_name }} ({{ teacher.email }})</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                <span>Course</span>
+                <select name="course_id">
+                    {% for course in course_options %}
+                    <option value="{{ course.id }}">{{ course.code }} · {{ course.name }} · Semester {{ course.semester_number }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button class="button button-dark" type="submit">Assign course</button>
+        </form>
+    </article>
+
+    <article class="panel admin-card">
+        <h3>Semester control</h3>
+        <form method="post" action="/admin/advance-semester">
+            <button class="button button-accent" type="submit">Advance all students by +1 semester</button>
+        </form>
+
+        <div class="admin-note">
+            <span>Admin login</span>
+            <strong>{{ admin_email }}</strong>
+        </div>
+    </article>
+</section>
+
+<section class="admin-panels">
+    <article class="panel admin-table-card">
+        <div class="card-row">
+            <h3>Students</h3>
+            <span class="pill soft">{{ students|length }} accounts</span>
+        </div>
+        <div class="curriculum-table-wrap">
+            <table class="curriculum-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Semester</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ student.full_name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.current_semester }}</td>
+                        <td>{{ student.created_at }}</td>
+                        <td>
+                            <div class="table-actions">
+                                <form method="post" action="/admin/reset-password" class="inline-reset-form">
+                                    <input type="hidden" name="user_id" value="{{ student.id }}">
+                                    <input type="text" name="new_password" placeholder="New password" required>
+                                    <button class="button button-light small-button" type="submit">Reset</button>
+                                </form>
+                                <form method="post" action="/admin/delete-user" class="inline-action-form">
+                                    <input type="hidden" name="user_id" value="{{ student.id }}">
+                                    <button class="button button-danger small-button" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6">No student accounts yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <article class="panel admin-table-card">
+        <div class="card-row">
+            <h3>Teachers</h3>
+            <span class="pill soft">{{ teachers|length }} accounts</span>
+        </div>
+        <div class="curriculum-table-wrap">
+            <table class="curriculum-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for teacher in teachers %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ teacher.full_name }}</td>
+                        <td>{{ teacher.email }}</td>
+                        <td>{{ teacher.created_at }}</td>
+                        <td>
+                            <div class="table-actions">
+                                <form method="post" action="/admin/reset-password" class="inline-reset-form">
+                                    <input type="hidden" name="user_id" value="{{ teacher.id }}">
+                                    <input type="text" name="new_password" placeholder="New password" required>
+                                    <button class="button button-light small-button" type="submit">Reset</button>
+                                </form>
+                                <form method="post" action="/admin/delete-user" class="inline-action-form">
+                                    <input type="hidden" name="user_id" value="{{ teacher.id }}">
+                                    <button class="button button-danger small-button" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5">No teacher accounts yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <article class="panel admin-table-card">
+        <div class="card-row">
+            <h3>News editors</h3>
+            <span class="pill soft">{{ news_editors|length }} accounts</span>
+        </div>
+        <div class="curriculum-table-wrap">
+            <table class="curriculum-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for editor in news_editors %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ editor.full_name }}</td>
+                        <td>{{ editor.email }}</td>
+                        <td>{{ editor.created_at }}</td>
+                        <td>
+                            <div class="table-actions">
+                                <form method="post" action="/admin/reset-password" class="inline-reset-form">
+                                    <input type="hidden" name="user_id" value="{{ editor.id }}">
+                                    <input type="text" name="new_password" placeholder="New password" required>
+                                    <button class="button button-light small-button" type="submit">Reset</button>
+                                </form>
+                                <form method="post" action="/admin/delete-user" class="inline-action-form">
+                                    <input type="hidden" name="user_id" value="{{ editor.id }}">
+                                    <button class="button button-danger small-button" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5">No news editor accounts yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <article class="panel admin-table-card">
+        <div class="card-row">
+            <h3>Teacher course assignments</h3>
+            <span class="pill soft">{{ assignments|length }} active links</span>
+        </div>
+        <div class="curriculum-table-wrap">
+            <table class="curriculum-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Teacher</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Course Id</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for assignment in assignments %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ assignment.teacher_name }}</td>
+                        <td>{{ assignment.teacher_email }}</td>
+                        <td>{{ assignment.course_code }} · {{ assignment.course_name }}</td>
+                        <td>{{ assignment.course_id }}</td>
+                        <td>
+                            <form method="post" action="/admin/remove-assignment" class="inline-action-form">
+                                <input type="hidden" name="assignment_id" value="{{ assignment.id }}">
+                                <button class="button button-danger small-button" type="submit">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6">No teacher-course assignments yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+
+<script>
+    const roleSelect = document.getElementById("role-select");
+    const semesterField = document.getElementById("semester-field");
+    const semesterSelect = document.getElementById("semester-select");
+
+    function syncSemesterVisibility() {
+        const isStudent = roleSelect.value === "student";
+        semesterField.style.display = isStudent ? "block" : "none";
+        semesterSelect.disabled = !isStudent;
+    }
+
+    roleSelect.addEventListener("change", syncSemesterVisibility);
+    syncSemesterVisibility();
+</script>
+{% endblock %}

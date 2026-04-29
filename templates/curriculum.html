@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-head">
+    <div>
+        <h1>Semester {{ semester.number }}</h1>
+    </div>
+    <p class="section-note">{{ program.name }}</p>
+</section>
+
+<section class="program-strip">
+    <span class="pill soft">{{ semester.title }}</span>
+</section>
+
+<section class="curriculum-grid">
+    <article class="panel curriculum-card">
+        <div class="curriculum-table-wrap">
+            <table class="curriculum-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Course code</th>
+                        <th>Name</th>
+                        <th>Teor</th>
+                        <th>Pr</th>
+                        <th>Cr</th>
+                        <th>ECTS</th>
+                        <th>Requisites</th>
+                        <th>Status</th>
+                        <th>Materials</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for subject in semester.courses %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ subject.code }}</td>
+                        <td>
+                            {% if "XXX" in subject.code or "Elective" in subject.name or "General Education Component" in subject.name %}
+                            <span class="subject-inline-disabled">{{ subject.name }}</span>
+                            {% else %}
+                            <a class="subject-inline-link" href="/assistant/{{ subject.id }}">{{ subject.name }}</a>
+                            {% endif %}
+                        </td>
+                        <td>{{ subject.theor }}</td>
+                        <td>{{ subject.practice }}</td>
+                        <td>{{ subject.credits }}</td>
+                        <td>{{ subject.ects }}</td>
+                        <td>{{ subject.requisites or " " }}</td>
+                        <td>{{ subject.status or " " }}</td>
+                        <td>
+                            {% if subject.syllabus_url %}
+                            <a href="{{ subject.syllabus_url }}" class="subject-inline-link">Open</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="ects-total">Sum ECTS: {{ semester.total_ects }}</div>
+    </article>
+</section>
+{% endblock %}

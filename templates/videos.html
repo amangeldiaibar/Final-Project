@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-head compact">
+    <div>
+        <h1>Semester {{ semester_number }} materials</h1>
+    </div>
+</section>
+
+<form class="search-bar" method="get" action="/videos">
+    <input type="text" name="search" value="{{ search }}" placeholder="Search by course code or subject name">
+    <button class="button button-dark" type="submit">Search</button>
+</form>
+
+<section class="video-library">
+    {% for subject in library %}
+    <article class="panel study-card">
+        <div class="card-row">
+            <div>
+                <h3>{{ subject.name }}</h3>
+                <p>{{ subject.code }} · Semester {{ subject.semester_number }}</p>
+            </div>
+            <a href="/assistant/{{ subject.id }}" class="chip">Open assistant</a>
+        </div>
+
+        <div class="resource-grid">
+            {% for entry in subject.entries %}
+            <article class="resource-card">
+                <div class="resource-head">
+                    <span class="pill soft">Week {{ entry.week or "?" }}</span>
+                    <span class="resource-type">{{ entry.topic }}</span>
+                </div>
+                <h4>{{ entry.topic }}</h4>
+                {% for video in entry.videos %}
+                <div class="video-item">
+                    <strong>{{ video.title }}</strong>
+                    <p>{{ video.reason }}</p>
+                    <div class="resource-actions">
+                        <a href="{{ video.url }}" class="button button-dark" target="_blank" rel="noopener noreferrer">Open video search</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </article>
+            {% endfor %}
+        </div>
+    </article>
+    {% else %}
+    <article class="panel empty-state">
+        <h3>No study materials are indexed for this semester yet.</h3>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

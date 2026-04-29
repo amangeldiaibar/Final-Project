@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-head compact">
+    <div>
+        <a href="/teacher" class="back-link">Back to teacher panel</a>
+        <h1>{{ course.code }} · {{ course.name }}</h1>
+    </div>
+    <p class="section-note">Semester {{ course.semester_number }}</p>
+</section>
+
+{% if error %}
+<div class="message error">{{ error }}</div>
+{% endif %}
+
+{% if message %}
+<div class="message success">{{ message }}</div>
+{% endif %}
+
+<section class="teacher-layout">
+    <article class="panel teacher-side">
+        <h3>Syllabus</h3>
+
+        <form method="post" action="/teacher/course/{{ course.id }}/upload" enctype="multipart/form-data" class="auth-form syllabus-upload-form">
+            <label>
+                <span>Upload syllabus (.pdf or .docx)</span>
+                <input type="file" name="syllabus_file" accept=".pdf,.docx" required>
+            </label>
+            <button class="button button-dark" type="submit">Upload syllabus</button>
+        </form>
+
+        <div class="upload-status">
+            <strong>Current file:</strong>
+            {% if content.syllabus_filename %}
+            <a href="/materials/{{ course.id }}" class="subject-inline-link">{{ content.syllabus_filename }}</a>
+            {% else %}
+            <span>No syllabus uploaded yet.</span>
+            {% endif %}
+        </div>
+
+        <form method="post" action="/teacher/course/{{ course.id }}/generate" class="teacher-action-form">
+            <button class="button button-accent" type="submit">Generate AI draft from syllabus</button>
+        </form>
+
+        <form method="post" action="/teacher/course/{{ course.id }}/clear" class="teacher-action-form">
+            <button class="button button-light" type="submit">Clear published content</button>
+        </form>
+    </article>
+
+    <article class="panel teacher-editor">
+        <h3>Course content</h3>
+
+        <form method="post" action="/teacher/course/{{ course.id }}/save" class="auth-form" id="teacher-course-form">
+            <label>
+                <span>Course overview</span>
+                <textarea name="overview" rows="5" placeholder="Short summary of the course for students.">{{ content.overview or "" }}</textarea>
+            </label>
+
+            <div class="editor-section">
+                <div class="card-row">
+                    <h4>Week map</h4>
+                    <button type="button" class="button button-light small-button" id="add-week-btn">Add week</button>
+                </div>
+                <div id="week-map-builder" class="week-builder"></div>
+            </div>
+
+            <div class="editor-section">
+                <div class="card-row">
+                    <h4>Study library</h4>
+                    <button type="button" class="button button-light small-button" id="add-library-btn">Add study week</button>
+                </div>
+                <div id="study-library-builder" class="library-builder"></div>
+            </div>
+
+            <input type="hidden" name="week_map_text" id="week-map-json">
+            <input type="hidden" name="study_library_text" id="study-library-json">
+
+            <button class="button button-dark" type="submit">Save published content</button>
+        </form>
+    </article>
+</section>
+
+<script>
+    const initialWeekMap = {{ week_map_text | safe }};
+    const initialStudyLibrary = {{ study_library_text | safe }};
+
+    const weekContainer = document.getElementById("week-map-builder");
+    const libraryContainer = document.getElementById("study-library-builder");
+    const addWeekBtn = document.getElementById("add-week-btn");
+    const addLibraryBtn = document.getElementById("add-library-btn");
+    const form = document.getElementById("teacher-course-form");
+    const weekMapInput = document.getElementById("week-map-json");
+    const studyLibraryInput = document.getElementById("study-library-json");
+
+    function createInput(labelText, className, value = "", type = "text") {
+        const label = document.createElement("label");
+        label.className = "compact-field";
+        const span = document.createElement("span");
+        span.textContent = labelText;
+        const input = document.createElement(type === "textarea" ? "textarea" : "input");
+        if (type !== "textarea") {
+            input.type = type;
+        } else {
+            input.rows = 3;
+        }
+        input.className = className;
+        input.value = value || "";
+        label.appendChild(span);
+        label.appendChild(input);
+        return { label, input };
+    }
+
+    function addWeekCard(data = {}) {
+        const card = document.createElement("div");
+        card.className = "builder-card";
+
+        const head = document.createElement("div");
+        head.className = "card-row";
+        const title = document.createElement("strong");
+        title.textContent = "Week item";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "button button-light small-button";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => card.remove());
+        head.appendChild(title);
+        head.appendChild(remove);
+
+        const weekField = createInput("Week", "week-number", data.week || "", "number");
+        const topicField = createInput("Topic", "week-topic", data.topic || "");
+        const goalField = createInput("Goal", "week-goal", data.goal || "", "textarea");
+
+        card.appendChild(head);
+        card.appendChild(weekField.label);
+        card.appendChild(topicField.label);
+        card.appendChild(goalField.label);
+        weekContainer.appendChild(card);
+    }
+
+    function addVideoFields(parent, video = {}) {
+        const videoCard = document.createElement("div");
+        videoCard.className = "nested-builder-card";
+
+        const head = document.createElement("div");
+        head.className = "card-row";
+        const label = document.createElement("strong");
+        label.textContent = "Video";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "button button-light small-button";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => videoCard.remove());
+        head.appendChild(label);
+        head.appendChild(remove);
+
+        const titleField = createInput("Title", "video-title", video.title || "");
+        const reasonField = createInput("Reason", "video-reason", video.reason || "", "textarea");
+        const queryField = createInput("Search query", "video-query", video.search_query || "");
+        const urlField = createInput("URL", "video-url", video.url || "");
+
+        videoCard.appendChild(head);
+        videoCard.appendChild(titleField.label);
+        videoCard.appendChild(reasonField.label);
+        videoCard.appendChild(queryField.label);
+        videoCard.appendChild(urlField.label);
+        parent.appendChild(videoCard);
+    }
+
+    function addLibraryCard(data = {}) {
+        const card = document.createElement("div");
+        card.className = "builder-card";
+
+        const head = document.createElement("div");
+        head.className = "card-row";
+        const title = document.createElement("strong");
+        title.textContent = "Study week";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "button button-light small-button";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => card.remove());
+        head.appendChild(title);
+        head.appendChild(remove);
+
+        const weekField = createInput("Week", "library-week", data.week || "", "number");
+        const topicField = createInput("Topic", "library-topic", data.topic || "");
+
+        const videosWrap = document.createElement("div");
+        videosWrap.className = "nested-builder";
+
+        const addVideoBtn = document.createElement("button");
+        addVideoBtn.type = "button";
+        addVideoBtn.className = "button button-light small-button";
+        addVideoBtn.textContent = "Add video";
+        addVideoBtn.addEventListener("click", () => addVideoFields(videosWrap, {}));
+
+        card.appendChild(head);
+        card.appendChild(weekField.label);
+        card.appendChild(topicField.label);
+        card.appendChild(videosWrap);
+        card.appendChild(addVideoBtn);
+        libraryContainer.appendChild(card);
+
+        const seedVideos = data.videos && data.videos.length ? data.videos : [{}, {}, {}];
+        seedVideos.forEach((video) => addVideoFields(videosWrap, video));
+    }
+
+    addWeekBtn.addEventListener("click", () => addWeekCard({}));
+    addLibraryBtn.addEventListener("click", () => addLibraryCard({}));
+
+    (initialWeekMap.length ? initialWeekMap : [{}]).forEach((item) => addWeekCard(item));
+    (initialStudyLibrary.length ? initialStudyLibrary : [{}]).forEach((item) => addLibraryCard(item));
+
+    form.addEventListener("submit", (event) => {
+        const weekCards = Array.from(weekContainer.querySelectorAll(".builder-card"));
+        const weekMap = weekCards.map((card) => ({
+            week: Number(card.querySelector(".week-number").value || 0) || null,
+            topic: card.querySelector(".week-topic").value.trim(),
+            goal: card.querySelector(".week-goal").value.trim()
+        })).filter((item) => item.week || item.topic || item.goal);
+
+        const libraryCards = Array.from(libraryContainer.querySelectorAll(".builder-card"));
+        const studyLibrary = libraryCards.map((card) => {
+            const videos = Array.from(card.querySelectorAll(".nested-builder-card")).map((videoCard) => ({
+                title: videoCard.querySelector(".video-title").value.trim(),
+                reason: videoCard.querySelector(".video-reason").value.trim(),
+                search_query: videoCard.querySelector(".video-query").value.trim(),
+                url: videoCard.querySelector(".video-url").value.trim()
+            })).filter((video) => video.title || video.reason || video.search_query || video.url);
+
+            return {
+                week: Number(card.querySelector(".library-week").value || 0) || null,
+                topic: card.querySelector(".library-topic").value.trim(),
+                videos
+            };
+        }).filter((item) => item.week || item.topic || item.videos.length);
+
+        weekMapInput.value = JSON.stringify(weekMap);
+        studyLibraryInput.value = JSON.stringify(studyLibrary);
+    });
+</script>
+{% endblock %}

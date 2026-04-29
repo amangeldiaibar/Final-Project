@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-layout">
+    <div class="panel auth-card">
+        <p class="eyebrow">Before sign up</p>
+        <h1>Choose your profession</h1>
+        <p class="auth-copy">
+            For now the project is focused on one program, so we first lock the portal to the correct curriculum and assistant context.
+        </p>
+
+        <form method="post" action="/choose-program" class="auth-form">
+            <input type="hidden" name="profession_id" value="{{ program.id }}">
+            <button class="program-card" type="submit">
+                <span class="program-card-label">Available program</span>
+                <strong>{{ program.name }}</strong>
+                <small>Use this curriculum and continue to account creation</small>
+            </button>
+            <button class="button button-dark" type="submit">Continue with {{ program.name }}</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,304 @@
+{
+  "program": {
+    "id": "computer-science",
+    "name": "Computer Science"
+  },
+  "semesters": [
+    {
+      "number": 1,
+      "title": "Year 1 / Semester 1",
+      "description": "Foundational courses for first-year Computer Science students.",
+      "total_ects": 30,
+      "courses": [
+        {
+          "id": "css-105-fundamentals-programming",
+          "code": "CSS 105",
+          "name": "Fundamentals of Programming",
+          "theor": "2",
+          "practice": "2+0",
+          "credits": "4",
+          "ects": "5",
+          "syllabus": "EN",
+          "overview": "Introduction to programming logic, variables, control flow, functions, and basic problem solving.",
+          "instructors": ["Programming lecturer dataset pending", "Programming practice instructor dataset pending"],
+          "task_patterns": ["coding labs", "weekly practice problems", "short quizzes"],
+          "professor_notes": ["students are expected to explain code logic clearly", "practice focuses on core syntax and debugging"],
+          "weeks": [
+            {"week": 1, "topic": "Programming mindset and variables", "goal": "Understand how code stores and transforms values.", "videos": [{"title": "Python for Beginners", "channel": "Programming with Mosh", "url": "https://www.youtube.com/results?search_query=Programming+with+Mosh+python+for+beginners"}, {"title": "Variables in Python", "channel": "freeCodeCamp", "url": "https://www.youtube.com/results?search_query=freeCodeCamp+python+variables"}]},
+            {"week": 2, "topic": "Conditionals", "goal": "Build branching logic with if, elif, else.", "videos": [{"title": "If Statements in Python", "channel": "Programming with Mosh", "url": "https://www.youtube.com/results?search_query=Programming+with+Mosh+if+statements+python"}, {"title": "Python Conditionals", "channel": "freeCodeCamp", "url": "https://www.youtube.com/results?search_query=freeCodeCamp+python+conditionals"}]},
+            {"week": 3, "topic": "Loops", "goal": "Use loops safely and understand repeated execution.", "videos": [{"title": "Python Loops", "channel": "Programming with Mosh", "url": "https://www.youtube.com/results?search_query=Programming+with+Mosh+python+loops"}, {"title": "For and While Loops", "channel": "CS Dojo", "url": "https://www.youtube.com/results?search_query=CS+Dojo+python+loops"}]},
+            {"week": 4, "topic": "Functions", "goal": "Split a task into reusable functions with parameters and returns.", "videos": [{"title": "Python Functions", "channel": "Programming with Mosh", "url": "https://www.youtube.com/results?search_query=Programming+with+Mosh+python+functions"}, {"title": "Functions Tutorial", "channel": "freeCodeCamp", "url": "https://www.youtube.com/results?search_query=freeCodeCamp+python+functions"}]},
+            {"week": 5, "topic": "Lists and strings", "goal": "Store collections and process text values.", "videos": [{"title": "Python Lists", "channel": "Programming with Mosh", "url": "https://www.youtube.com/results?search_query=Programming+with+Mosh+python+lists"}, {"title": "Python Strings", "channel": "freeCodeCamp", "url": "https://www.youtube.com/results?search_query=freeCodeCamp+python+strings"}]}
+          ]
+        },
+        {
+          "id": "css-109-calculus-1",
+          "code": "CSS 109",
+          "name": "Calculus 1",
+          "theor": "2",
+          "practice": "2+0",
+          "credits": "4",
+          "ects": "5",
+          "syllabus": "EN",
+          "overview": "Limits, derivatives, graph analysis, and early optimization methods.",
+          "instructors": ["Calculus lecturer dataset pending"],
+          "task_patterns": ["manual solving", "timed quizzes", "derivative practice"],
+          "professor_notes": ["theory questions and computation can appear together"],
+          "weeks": [
+            {"week": 1, "topic": "Functions and graphs", "goal": "Interpret function notation and graph behavior.", "videos": [{"title": "Functions and Graphs", "channel": "Khan Academy", "url": "https://www.youtube.com/results?search_query=Khan+Academy+functions+graphs"}]},
+            {"week": 2, "topic": "Limits", "goal": "Understand limits from formulas and graphs.", "videos": [{"title": "Limits Introduction", "channel": "Khan Academy", "url": "https://www.youtube.com/results?search_query=Khan+Academy+limits+introduction"}]},
+            {"week": 3, "topic": "Derivatives", "goal": "Connect slope, rate of change, and derivative notation.", "videos": [{"title": "Derivative Introduction", "channel": "Khan Academy", "url": "https://www.youtube.com/results?search_query=Khan+Academy+derivative+introduction"}]}
+          ]
+        },
+        {
+          "id": "css-112-physics-1",
+          "code": "CSS 112",
+          "name": "Physics 1",
+          "theor": "1",
+          "practice": "1+2",
+          "credits": "3",
+          "ects": "5",
+          "syllabus": "EN",
+          "overview": "Mechanics, force, motion, work, and introductory physical modeling."
+        },
+        {
+          "id": "inf-106-ict",
+          "code": "INF 106",
+          "name": "Information and Communication Technologies",
+          "theor": "1",
+          "practice": "2+0",
+          "credits": "3",
+          "ects": "5",
+          "syllabus": "EN",
+          "overview": "Digital literacy, core ICT tools, and information handling for university study."
+        },
+        {
+          "id": "mat-156-discrete-mathematics",
+          "code": "MAT 156",
+          "name": "Discrete Mathematics",
+          "theor": "2",
+          "practice": "2+0",
+          "credits": "4",
+          "ects": "5",
+          "syllabus": "EN",
+          "overview": "Logic, sets, relations, combinatorics, and proof-style thinking for Computer Science."
+        },
+        {
+          "id": "mde-160-community-1",
+          "code": "MDE 160",
+          "name": "Community Engagement and Value Based Society 1",
+          "theor": "0",
+          "practice": "1+0",
+          "credits": "1",
+          "ects": "0",
+          "syllabus": "EN RU KZ",
+          "overview": "General education module focused on civic and value-based development."
+        },
+        {
+          "id": "mde-190-foreign-language-1",
+          "code": "MDE 190",
+          "name": "Foreign Language 1",
+          "theor": "0",
+          "practice": "3+0",
+          "credits": "3",
+          "ects": "5",
+          "syllabus": "EN",
+          "status": "Available",
+          "overview": "Foundation foreign language course selected from the available track options."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Year 1 / Semester 2",
+      "description": "Second semester with CS core reinforcement and AI-related entry points.",
+      "total_ects": 30,
+      "courses": [
+        {
+          "id": "css-108-programming-technologies",
+          "code": "CSS 108",
+          "name": "Programming Technologies and Educational Practice",
+          "theor": "2",
+          "practice": "2+0",
+          "credits": "4",
+          "ects": "5",
+          "requisites": "PR",
+          "syllabus": "EN",
+          "overview": "Continuation of programming with stronger implementation habits and practice-oriented work."
+        },
+        {
+          "id": "css-110-calculus-2",
+          "code": "CSS 110",
+          "name": "Calculus 2",
+          "theor": "2",
+          "practice": "2+0",
+          "credits": "4",
+          "ects": "5",
+          "requisites": "PR",
+          "syllabus": "EN",
+          "overview": "Advanced differentiation and integration topics with applications."
+        },
+        {
+          "id": "css-118-ai-prompt-engineering",
+          "code": "CSS 118",
+          "name": "AI and Prompt Engineering",
+          "theor": "2",
+          "practice": "1+0",
+          "credits": "3",
+          "ects": "5",
+          "syllabus": "EN",
+          "overview": "Prompt design, model behavior, evaluation, and practical AI workflows for students.",
+          "instructors": ["AI course lecturer dataset pending"],
+          "task_patterns": ["prompt iteration tasks", "mini demos", "reflection-based assignments"],
+          "professor_notes": ["students are expected to justify prompt choices", "final work usually includes a usable AI artifact"],
+          "weeks": [
+            {"week": 1, "topic": "Prompt basics", "goal": "Understand role, task, context, and output formatting.", "videos": [{"title": "Prompt Engineering Basics", "channel": "DeepLearningAI", "url": "https://www.youtube.com/results?search_query=prompt+engineering+basics+deeplearningai"}]},
+            {"week": 2, "topic": "Few-shot and structure", "goal": "Guide model behavior with examples and constraints.", "videos": [{"title": "Few Shot Prompting", "channel": "DeepLearningAI", "url": "https://www.youtube.com/results?search_query=few+shot+prompting+deeplearningai"}]},
+            {"week": 3, "topic": "Evaluation", "goal": "Compare outputs and refine prompts intentionally.", "videos": [{"title": "Prompt Evaluation", "channel": "AI Coffee Break", "url": "https://www.youtube.com/results?search_query=prompt+evaluation+ai+coffee+break"}]}
+          ]
+        },
+        {
+          "id": "css-251-physics-2",
+          "code": "CSS 251",
+          "name": "Physics 2",
+          "theor": "1",
+          "practice": "1+2",
+          "credits": "3",
+          "ects": "5",
+          "requisites": "PR",
+          "syllabus": "EN",
+          "overview": "Electricity, magnetism, circuits, and electromagnetic phenomena.",
+          "instructors": ["Physics lecturer dataset pending"],
+          "task_patterns": ["formula-based quizzes", "problem sets", "multi-step calculations"],
+          "professor_notes": ["expect both conceptual and computational questions"],
+          "weeks": [
+            {"week": 1, "topic": "Electric charge and Coulomb's law", "goal": "Solve point-charge force problems.", "videos": [{"title": "Coulomb's Law", "channel": "Khan Academy", "url": "https://www.youtube.com/results?search_query=Khan+Academy+Coulomb%27s+Law"}]},
+            {"week": 2, "topic": "Electric field", "goal": "Interpret field direction and magnitude.", "videos": [{"title": "Electric Field", "channel": "Khan Academy", "url": "https://www.youtube.com/results?search_query=Khan+Academy+electric+field"}]},
+            {"week": 3, "topic": "Circuits and current", "goal": "Use current, resistance, and simple circuit laws.", "videos": [{"title": "Current and Resistance", "channel": "Khan Academy", "url": "https://www.youtube.com/results?search_query=Khan+Academy+current+resistance"}]}
+          ]
+        },
+        {
+          "id": "mat-151-linear-algebra",
+          "code": "MAT 151",
+          "name": "Linear Algebra",
+          "theor": "2",
+          "practice": "2+0",
+          "credits": "4",
+          "ects": "5",
+          "syllabus": "EN",
+          "overview": "Matrices, systems, vector spaces, transformations, and computational linear methods."
+        },
+        {
+          "id": "mde-170-community-2",
+          "code": "MDE 170",
+          "name": "Community Engagement and Value Based Society 2",
+          "theor": "0",
+          "practice": "1+0",
+          "credits": "1",
+          "ects": "0",
+          "syllabus": "KZ RU EN",
+          "overview": "Second part of the community and values general education sequence."
+        },
+        {
+          "id": "mde-191-foreign-language-2",
+          "code": "MDE 191",
+          "name": "Foreign Language 2",
+          "theor": "0",
+          "practice": "3+0",
+          "credits": "3",
+          "ects": "5",
+          "status": "Available",
+          "overview": "Second part of the foreign language sequence."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Year 2 / Semester 3",
+      "description": "Algorithmic thinking and web foundations enter the curriculum here.",
+      "total_ects": 29,
+      "courses": [
+        {"id": "css-222-algorithms-1", "code": "CSS 222", "name": "Algorithms 1", "theor": "2", "practice": "2+0", "credits": "4", "ects": "5", "requisites": "PR", "syllabus": "EN", "overview": "Algorithm design, complexity basics, arrays, sorting, recursion, and data structure foundations."},
+        {"id": "css-225-web-programming-fundamentals", "code": "CSS 225", "name": "Web Programming Fundamentals", "theor": "2", "practice": "2+0", "credits": "4", "ects": "5", "overview": "Core web development concepts including structure, styling, and browser-side logic."},
+        {"id": "css-227-probability-statistics", "code": "CSS 227", "name": "Probability and Mathematical Statistics", "theor": "2", "practice": "2+0", "credits": "4", "ects": "5", "syllabus": "EN", "overview": "Probability models, distributions, statistics, and inference basics for CS applications."},
+        {"id": "css-330-data-wrangling-visualization", "code": "CSS 330", "name": "Data Wrangling and Visualization", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "syllabus": "EN", "overview": "Data cleaning, transformation, and storytelling through charts and visual analysis."},
+        {"id": "mde-151-political-science", "code": "MDE 151", "name": "Module of Social and Political Knowledge (Political Science)", "theor": "1", "practice": "0+0", "credits": "1", "ects": "2", "syllabus": "RU EN KZ", "overview": "General education social and political studies course."},
+        {"id": "mde-291-physical-education-1", "code": "MDE 291", "name": "Physical Education 1", "theor": "0", "practice": "1+0", "credits": "1", "ects": "2", "syllabus": "KZ RU EN", "overview": "Physical education module."},
+        {"id": "mde-111-kazakh-russian-1", "code": "XXX 2XX", "name": "Kazakh / Russian Language 1", "theor": "0", "practice": "3+0", "credits": "3", "ects": "5", "status": "Available", "overview": "Language requirement based on the student track."}
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Year 2 / Semester 4",
+      "description": "Systems and machine learning start appearing in the second year.",
+      "total_ects": 31,
+      "courses": [
+        {"id": "css-206-dbms-1", "code": "CSS 206", "name": "Database Management Systems 1", "theor": "1", "practice": "2+0", "credits": "3", "ects": "5", "syllabus": "EN", "overview": "Relational databases, schema design, SQL, normalization, and data queries."},
+        {"id": "css-312-computer-networks-1", "code": "CSS 312", "name": "Computer Networks 1", "theor": "1", "practice": "2+0", "credits": "3", "ects": "5", "syllabus": "EN", "overview": "Network basics, layered communication, addressing, and protocol thinking."},
+        {"id": "css-322-formal-languages-automata", "code": "CSS 322", "name": "Formal Languages and Automata Theory", "theor": "2", "practice": "2+0", "credits": "4", "ects": "5", "requisites": "PR", "overview": "Automata, grammars, computability-oriented abstractions, and formal reasoning."},
+        {"id": "css-324-intro-machine-learning", "code": "CSS 324", "name": "Introduction to Machine Learning", "theor": "2", "practice": "2+0", "credits": "4", "ects": "5", "requisites": "PR", "syllabus": "EN", "overview": "Supervised learning basics, data representation, evaluation, and simple model intuition."},
+        {"id": "mde-153-cultural-studies", "code": "MDE 153", "name": "Module of Social and Political Knowledge (Cultural Studies)", "theor": "1", "practice": "0+0", "credits": "1", "ects": "2", "syllabus": "RU KZ EN", "overview": "General education cultural studies course."},
+        {"id": "mde-154-psychology", "code": "MDE 154", "name": "Module of Social and Political Knowledge (Psychology)", "theor": "1", "practice": "0+0", "credits": "1", "ects": "2", "syllabus": "KZ RU EN", "overview": "General education psychology course."},
+        {"id": "mde-292-physical-education-2", "code": "MDE 292", "name": "Physical Education 2", "theor": "0", "practice": "1+0", "credits": "1", "ects": "2", "requisites": "PR", "syllabus": "KZ", "overview": "Physical education continuation."},
+        {"id": "mde-112-kazakh-russian-2", "code": "MDE XXX", "name": "Kazakh Language 2 / Russian Language 2", "theor": "0", "practice": "3+0", "credits": "3", "ects": "5", "status": "Available", "overview": "Second language requirement in the sequence."}
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Year 3 / Semester 5",
+      "description": "Mid-program systems and security-oriented core.",
+      "total_ects": 31,
+      "courses": [
+        {"id": "css-260-intro-cybersecurity", "code": "CSS 260", "name": "Introduction to Cybersecurity", "theor": "1", "practice": "2+0", "credits": "3", "ects": "5", "overview": "Security principles, threats, vulnerabilities, and secure thinking for CS students."},
+        {"id": "css-331-operating-systems", "code": "CSS 331", "name": "Operating Systems", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "overview": "Processes, memory, concurrency, scheduling, and system-level abstractions."},
+        {"id": "css-341-computer-organization", "code": "CSS 341", "name": "Computer Organization and Architecture", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "syllabus": "EN", "overview": "How hardware organization supports computation, instruction flow, and performance."},
+        {"id": "css-389-industrial-practice-1", "code": "CSS 389", "name": "Industrial Practice 1", "theor": "0", "practice": "1+0", "credits": "1", "ects": "4", "overview": "Industry exposure and structured practical experience."},
+        {"id": "mde-171-history-kazakhstan", "code": "MDE 171", "name": "History of Kazakhstan", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "syllabus": "RU KZ EN", "overview": "History module required in the general education block."},
+        {"id": "mde-293-physical-education-3", "code": "MDE 293", "name": "Physical Education 3", "theor": "0", "practice": "1+0", "credits": "1", "ects": "2", "syllabus": "KZ EN RU", "overview": "Third physical education module."},
+        {"id": "css-250-track-electives-1", "code": "XXX xxx", "name": "Track Electives 1", "theor": "1", "practice": "2+0", "credits": "3", "ects": "5", "status": "Available", "overview": "Computer Science track elective slot from the available course pool."}
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Year 3 / Semester 6",
+      "description": "Engineering-oriented courses and multiple elective slots.",
+      "total_ects": 29,
+      "courses": [
+        {"id": "css-342-software-engineering", "code": "CSS 342", "name": "Software Engineering", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "syllabus": "EN", "overview": "Software lifecycle, requirements, architecture, teamwork, and maintainable development."},
+        {"id": "css-416-parallel-distributed", "code": "CSS 416", "name": "Parallel and Distributed Computing", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "overview": "Concurrency models, distributed systems basics, and performance-aware computation."},
+        {"id": "mde-152-sociology", "code": "MDE 152", "name": "Module of Social and Political Knowledge (Sociology)", "theor": "1", "practice": "0+0", "credits": "1", "ects": "2", "syllabus": "KZ EN RU", "overview": "General education sociology course."},
+        {"id": "mde-172-philosophy", "code": "MDE 172", "name": "Philosophy", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "syllabus": "KZ RU EN", "overview": "Philosophy module in the general education component."},
+        {"id": "mde-294-physical-education-4", "code": "MDE 294", "name": "Physical Education 4", "theor": "0", "practice": "1+0", "credits": "1", "ects": "2", "requisites": "PR", "syllabus": "KZ EN RU", "overview": "Fourth physical education module."},
+        {"id": "css-3xx-track-electives-2", "code": "CSS 3XX", "name": "Track Electives 2", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "status": "Available", "overview": "Second slot for Computer Science track electives."},
+        {"id": "css-3xx-track-electives-3", "code": "CSS 3XX", "name": "Track Electives 3", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "status": "Available", "overview": "Third slot for Computer Science track electives."}
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Year 4 / Semester 7",
+      "description": "Research and advanced elective flexibility before the final year capstone phase.",
+      "total_ects": 32,
+      "courses": [
+        {"id": "css-281-industrial-practice-2", "code": "CSS 281", "name": "Industrial Practice 2", "theor": "0", "practice": "2+0", "credits": "2", "ects": "2", "overview": "Second industrial practice component."},
+        {"id": "css-410-research-tools-methods", "code": "CSS 410", "name": "Research Tools and Methods", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "syllabus": "EN", "overview": "Research design, academic methods, documentation, and evidence-driven project work."},
+        {"id": "css-43x-general-electives-4", "code": "CSS 43X", "name": "General Area Electives 4", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "status": "Available", "overview": "General area elective slot in the senior curriculum."},
+        {"id": "css-4xx-general-electives-5", "code": "CSS 4XX", "name": "General Area Electives 5", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "status": "Available", "overview": "General area elective slot in the senior curriculum."},
+        {"id": "css-4xx-general-electives-6", "code": "CSS 4XX", "name": "General Area Electives 6", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "status": "Available", "overview": "General area elective slot in the senior curriculum."},
+        {"id": "css-4xx-general-electives-7", "code": "CSS 4XX", "name": "General Area Electives 7", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "status": "Available", "overview": "General area elective slot in the senior curriculum."},
+        {"id": "mde-161-general-education-component", "code": "XXX XXX", "name": "General Education Component", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "status": "Available", "overview": "General education slot from the approved list of MDE courses."}
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Year 4 / Semester 8",
+      "description": "Capstone semester with senior project, ethics, practice, and final assessment.",
+      "total_ects": 28,
+      "courses": [
+        {"id": "css-449-senior-project", "code": "CSS 449", "name": "Senior Project", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "overview": "Capstone project planning, implementation, presentation, and defense preparation."},
+        {"id": "css-455-computer-ethics", "code": "CSS 455", "name": "Computer Ethics: Legal, Ethical, and Societal Impacts of Computing", "theor": "2", "practice": "1+0", "credits": "3", "ects": "5", "syllabus": "EN", "overview": "Ethics, law, responsibility, and societal consequences of computing systems."},
+        {"id": "css-457-pregraduational-practice", "code": "CSS 457", "name": "Pregraduational Practice", "theor": "0", "practice": "4+0", "credits": "4", "ects": "10", "overview": "Final practical internship or applied practice before graduation."},
+        {"id": "css-55x-final-assessment", "code": "CSS 55X", "name": "Final Assessment", "theor": "0", "practice": "6+0", "credits": "6", "ects": "8", "status": "Available", "overview": "Final assessment block including graduation-related evaluation."}
+      ]
+    }
+  ]
+}

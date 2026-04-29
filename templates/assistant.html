@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-head compact">
+    <div>
+        <a href="/curriculum" class="back-link">Back to curriculum</a>
+        <h1>{{ subject.name }}</h1>
+    </div>
+    <div class="section-note align-right">
+        <strong>{{ subject.code }}</strong><br>
+        Semester {{ subject.semester_number }} · {{ subject.semester_title }}
+    </div>
+</section>
+
+<section class="assistant-layout">
+    <aside class="panel sidebar-card">
+        <h3>Subject brief</h3>
+        <p>{{ subject.overview }}</p>
+
+        <div class="meta-block">
+            <span class="meta-label">Instructors</span>
+            <p>{{ ", ".join(subject.instructors) }}</p>
+        </div>
+
+        <div class="meta-block">
+            <span class="meta-label">Task style</span>
+            <p>{{ ", ".join(subject.task_patterns) }}</p>
+        </div>
+
+        <div class="meta-block">
+            <span class="meta-label">Subjects</span>
+            <div class="chip-row">
+                {% for item in semester_subjects %}
+                <a href="/assistant/{{ item.id }}" class="chip {% if item.id == subject.id %}chip-active{% endif %}">{{ item.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="meta-block">
+            <span class="meta-label">Week map</span>
+            <div class="week-list">
+                {% for week in subject.weeks %}
+                <div class="week-item">
+                    <strong>Week {{ week.week }}</strong>
+                    <span>{{ week.topic }}</span>
+                </div>
+                {% else %}
+                <div class="week-item">
+                    <strong>Content pending</strong>
+                    <span>The teacher has not published the weekly plan yet.</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </aside>
+
+    <section class="panel chat-panel">
+        <div class="chat-header">
+            <div>
+                <h3>Course assistant</h3>
+            </div>
+        </div>
+
+        <div id="assistant-chat" class="chat-box">
+            <div class="bubble bubble-bot">Ask a question about the course.</div>
+        </div>
+
+        <form id="assistant-form" class="chat-form">
+            <input id="assistant-input" type="text" placeholder="Ask a question about {{ subject.name }}" autocomplete="off" required>
+            <button class="button button-dark" type="submit">Send</button>
+        </form>
+    </section>
+</section>
+
+<script>
+    const assistantChat = document.getElementById("assistant-chat");
+    const assistantForm = document.getElementById("assistant-form");
+    const assistantInput = document.getElementById("assistant-input");
+    const subjectId = "{{ subject.id }}";
+
+    function appendBubble(kind, text) {
+        const wrapper = document.createElement("div");
+        wrapper.className = kind === "user" ? "bubble bubble-user" : "bubble bubble-bot";
+        wrapper.textContent = text;
+        assistantChat.appendChild(wrapper);
+        assistantChat.scrollTop = assistantChat.scrollHeight;
+    }
+
+    assistantForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const message = assistantInput.value.trim();
+        if (!message) {
+            return;
+        }
+
+        appendBubble("user", message);
+        assistantInput.value = "";
+        assistantInput.disabled = true;
+
+        try {
+            const response = await fetch("/api/chat/assistant", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message, subject_id: subjectId })
+            });
+            const payload = await response.json();
+            appendBubble("bot", payload.reply || payload.error || "Assistant did not return a reply.");
+        } catch (error) {
+            appendBubble("bot", "The assistant could not respond right now. Check the server log and Groq configuration.");
+        } finally {
+            assistantInput.disabled = false;
+            assistantInput.focus();
+        }
+    });
+</script>
+{% endblock %}

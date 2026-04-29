@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title or "SDU Study Hub" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}?v=20260428-assistant-layout">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a href="{% if logged_in and user_role == 'admin' %}/admin{% elif logged_in and user_role == 'teacher' %}/teacher{% elif logged_in and user_role == 'news_editor' %}/news-editor{% elif logged_in and user_role == 'student' %}/curriculum{% else %}/{% endif %}" class="brand">
+                <span class="brand-mark">SDU</span>
+                <span class="brand-copy">
+                    <strong>Study Hub</strong>
+                    <small>{% if logged_in %}{{ profession_name or "Academic Portal" }}{% else %}Academic Portal{% endif %}</small>
+                </span>
+            </a>
+
+            <nav class="nav">
+                {% if logged_in and user_role == "student" %}
+                <a href="/curriculum">Curriculum</a>
+                <a href="/assistant">SDU Assistant</a>
+                <a href="/videos">Study Library</a>
+                <a href="/rules">Rules</a>
+                <span class="nav-program">Semester {{ current_semester }}</span>
+                <span class="nav-user">{{ user_name or user_email }}</span>
+                <a href="/logout" class="nav-button ghost">Logout</a>
+                {% elif logged_in and user_role == "admin" %}
+                <a href="/admin">Admin Panel</a>
+                <span class="nav-user">{{ user_name or user_email }}</span>
+                <a href="/logout" class="nav-button ghost">Logout</a>
+                {% elif logged_in and user_role == "teacher" %}
+                <a href="/teacher">Teacher Panel</a>
+                <span class="nav-user">{{ user_name or user_email }}</span>
+                <a href="/logout" class="nav-button ghost">Logout</a>
+                {% elif logged_in and user_role == "news_editor" %}
+                <a href="/news-editor">News Editor</a>
+                <span class="nav-user">{{ user_name or user_email }}</span>
+                <a href="/logout" class="nav-button ghost">Logout</a>
+                {% else %}
+                <a href="/">Home</a>
+                <a href="/login" class="nav-button fill">Login</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>
